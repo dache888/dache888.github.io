@@ -52,7 +52,7 @@
   .topbar{
     position:relative;z-index:2;max-width:480px;margin:0 auto;
     display:flex;align-items:center;justify-content:space-between;
-    padding:10px 2px 2px;
+    padding:10px 2px 0;
   }
   .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;letter-spacing:1px;color:var(--gold-hi);}
   .logo .mark{
@@ -105,7 +105,7 @@
   /* ===== 标题 ===== */
   .hero{
     position:relative;z-index:2;max-width:480px;margin:0 auto;
-    text-align:center;padding:8px 0 8px;
+    text-align:center;padding:4px 0 4px;
   }
   .kicker{
     display:inline-flex;align-items:center;gap:8px;
@@ -137,35 +137,44 @@
     background:rgba(255,255,255,.07);
   }
 
-  /* ===== 滚动字幕（细带，从右向左循环） ===== */
+  /* ===== 滚动字幕（灯带播报：整句完整居中 + 停顿可读 + 流光炫彩） ===== */
   .marquee{
-    position:relative;z-index:4;width:calc(100% - 44px);max-width:480px;
-    margin:0 auto;height:20px;
-    border-radius:10px;overflow:hidden;
-    background:linear-gradient(90deg,rgba(120,6,13,.65),rgba(210,15,24,.4) 50%,rgba(120,6,13,.65));
-    border:1px solid rgba(255,230,170,.4);
-    box-shadow:inset 0 1px 3px rgba(0,0,0,.3);
+    position:relative;z-index:4;width:calc(100% - 64px);max-width:480px;
+    margin:0 auto;height:34px;
+    border-radius:17px;overflow:hidden;
+    background:
+      linear-gradient(180deg,rgba(255,240,190,.2),transparent 46%),
+      linear-gradient(90deg,rgba(90,4,10,.85),rgba(168,10,19,.72) 50%,rgba(90,4,10,.85));
+    border:1px solid rgba(255,225,160,.62);
+    box-shadow:inset 0 1px 4px rgba(0,0,0,.45),0 2px 10px rgba(90,0,6,.32);
   }
+  .marquee::before,.marquee::after{
+    content:"";position:absolute;top:50%;width:4px;height:4px;border-radius:50%;
+    background:#ffe9a8;box-shadow:0 0 6px rgba(255,225,150,.9);transform:translateY(-50%);z-index:2;
+  }
+  .marquee::before{left:7px;}
+  .marquee::after{right:7px;}
   .marquee-run{
     display:inline-flex;align-items:center;height:100%;white-space:nowrap;
-    animation:marquee 18s linear infinite;
+    animation:marqueeSlide 11s linear infinite;
   }
   .marquee-run span{
-    font-size:11px;font-weight:900;letter-spacing:1.5px;padding-right:44px;
-    background:linear-gradient(90deg,#fff3a0,#ff8ad8,#7ef0ff,#b9ff8a,#fff3a0);
+    display:inline-block;text-align:center;white-space:nowrap;
+    width:var(--mw,286px);font-size:13px;font-weight:900;letter-spacing:1px;
+    background:linear-gradient(90deg,#fff6b0,#ffb3e6,#a8f0ff,#e2ffb8,#fff6b0);
     background-size:250% 100%;
     -webkit-background-clip:text;background-clip:text;
     color:transparent;-webkit-text-fill-color:transparent;
-    animation:rainbow 2.8s linear infinite;
-    filter:drop-shadow(0 1px 2px rgba(80,0,0,.75));
+    animation:rainbow 3s linear infinite;
+    filter:drop-shadow(0 1px 1px rgba(60,0,0,.85));
   }
   .marquee-run span i{
-    font-style:normal;margin:0 6px;
-    -webkit-text-fill-color:#fff5d6;color:#fff5d6;
+    font-style:normal;margin:0 7px;
+    -webkit-text-fill-color:#fff3c0;color:#fff3c0;
   }
-  @keyframes marquee{
-    0%{transform:translateX(0);}
-    100%{transform:translateX(-50%);}
+  @keyframes marqueeSlide{
+    0%,56%{transform:translateX(0);}
+    100%{transform:translateX(calc(-1 * var(--shift,286px)));}
   }
   @keyframes rainbow{
     0%{background-position:0% 50%;}
@@ -402,6 +411,18 @@ copyBtn.addEventListener("click", function(){
     el.style.animationDelay=(-Math.random()*10)+"s";
     box.appendChild(el);
   }
+})();
+
+/* 滚动字幕：每句刚好一屏宽，整句完整居中可读 */
+(function(){
+  var mq=document.querySelector('.marquee');
+  function fit(){
+    var w=mq.clientWidth;
+    mq.style.setProperty('--mw',w+'px');
+    mq.style.setProperty('--shift',w+'px');
+  }
+  fit();
+  window.addEventListener('resize',fit);
 })();
 </script>
 </body>
