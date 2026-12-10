@@ -156,7 +156,7 @@
   .marquee::after{right:7px;}
   .marquee-run{
     display:inline-flex;align-items:center;height:100%;white-space:nowrap;
-    animation:marqueeSlide 11s linear infinite;
+    animation:marqueeSlide 9s linear infinite;
   }
   .marquee-run span{
     display:inline-block;text-align:center;white-space:nowrap;
@@ -173,7 +173,7 @@
     -webkit-text-fill-color:#fff3c0;color:#fff3c0;
   }
   @keyframes marqueeSlide{
-    0%,56%{transform:translateX(0);}
+    0%{transform:translateX(0);}
     100%{transform:translateX(calc(-1 * var(--shift,286px)));}
   }
   @keyframes rainbow{
