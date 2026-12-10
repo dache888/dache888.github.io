@@ -97,10 +97,63 @@
     margin-top:8px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
   }
   .subline span{
-    font-size:11px;letter-spacing:1px;color:#fff5d6;
-    border:1px solid rgba(255,230,170,.4);border-radius:3px;padding:3px 8px;
-    background:rgba(255,255,255,.07);
+    font-size:12px;letter-spacing:1px;font-weight:800;
+    color:var(--gold-hi);
+    border:1px solid rgba(255,230,170,.55);border-radius:20px;padding:4px 12px;
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+    text-shadow:0 2px 6px rgba(120,0,8,.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
   }
+  .subline span.hot{
+    background:linear-gradient(180deg,#fff0c0,#f0c25a);
+    color:#a30810;text-shadow:none;
+    border-color:#fff5d6;
+    box-shadow:0 4px 12px rgba(120,0,8,.35);
+  }
+
+  /* ===== 年味关键词云 ===== */
+  .kwcloud{
+    position:relative;z-index:2;max-width:440px;margin:16px auto 0;
+    padding:16px 16px 18px;border-radius:16px;
+    background:linear-gradient(165deg,rgba(255,246,222,.16),rgba(255,255,255,.05));
+    border:1px solid rgba(255,230,170,.4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 30px rgba(90,0,8,.25);
+    text-align:center;
+  }
+  .kwcloud .kw-head{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:900;letter-spacing:3px;color:var(--gold-hi);
+    text-shadow:0 2px 10px rgba(120,0,8,.6);
+  }
+  .kwcloud .kw-head::before,.kwcloud .kw-head::after{
+    content:"";width:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,230,170,.8));
+  }
+  .kwcloud .kw-head::after{transform:rotate(180deg);}
+  .kw-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px 10px;margin-top:14px;}
+  .kw-list span{
+    font-weight:900;line-height:1;white-space:nowrap;
+    background:linear-gradient(180deg,#fff8e2,#ffd98a 60%,#eab04b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 2px rgba(110,5,11,.75));
+    animation:kwpulse 2.6s ease-in-out infinite;
+  }
+  .kw-list span.s{font-size:14px;letter-spacing:1px;}
+  .kw-list span.m{font-size:18px;letter-spacing:2px;}
+  .kw-list span.l{font-size:23px;letter-spacing:3px;}
+  .kw-list span.big{
+    font-size:27px;letter-spacing:4px;
+    background:linear-gradient(180deg,#fffdf0,#ffe9a8 45%,#ffc94f);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 3px 3px rgba(110,5,11,.9));
+  }
+  .kw-list span:nth-child(2n){animation-delay:.5s;}
+  .kw-list span:nth-child(3n){animation-delay:1s;}
+  .kw-list span:nth-child(4n){animation-delay:1.5s;}
+  @keyframes kwpulse{0%,100%{transform:scale(1);opacity:.94;}50%{transform:scale(1.06);opacity:1;}}
+  .kwcloud .kw-tip{
+    margin-top:14px;font-size:11px;letter-spacing:1px;color:rgba(255,240,214,.85);
+  }
+  .kwcloud .kw-tip b{color:var(--gold-hi);}
 
   /* ===== 名片 ===== */
   .card{
@@ -217,10 +270,11 @@
 </div>
 
 <div class="hero">
-  <div class="kicker">好价 · 好物 · 一起薅</div>
+  <div class="kicker">快过年了 · 一起薅羊毛</div>
   <div class="h1">分享羊毛</div>
   <div class="h2"><em>0.01</em><small>元白嫖好物</small></div>
   <div class="subline">
+    <span class="hot">交流权益</span>
     <span>每日上新</span>
     <span>限时好价</span>
     <span>免费福利</span>
@@ -263,6 +317,25 @@
       <span class="copy" id="copyBtn">复制</span>
     </div>
   </div>
+</div>
+
+<div class="kwcloud">
+  <div class="kw-head">热门羊毛关键词</div>
+  <div class="kw-list">
+    <span class="big">快过年了</span>
+    <span class="l">交流权益</span>
+    <span class="m">薅羊毛</span>
+    <span class="s">年货节</span>
+    <span class="m">0.01 白嫖</span>
+    <span class="s">隐藏券</span>
+    <span class="l">福利爆料</span>
+    <span class="s">省钱攻略</span>
+    <span class="m">限时秒杀</span>
+    <span class="s">天天上新</span>
+    <span class="l">一起薅</span>
+    <span class="s">免费领</span>
+  </div>
+  <div class="kw-tip">进群一起 <b>交流权益 · 分享好价 · 快乐薅羊毛</b></div>
 </div>
 
 <div class="foot">
