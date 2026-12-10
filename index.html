@@ -52,7 +52,7 @@
   .topbar{
     position:relative;z-index:2;max-width:480px;margin:0 auto;
     display:flex;align-items:center;justify-content:space-between;
-    padding:16px 2px 6px;
+    padding:10px 2px 2px;
   }
   .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;letter-spacing:1px;color:var(--gold-hi);}
   .logo .mark{
@@ -68,7 +68,7 @@
   }
 
   /* ===== 顶部对联（卷轴式春联，叠加定位不影响原布局） ===== */
-  .couplets{position:absolute;top:50px;left:0;right:0;z-index:6;pointer-events:none;}
+  .couplets{position:absolute;top:56px;left:0;right:0;z-index:6;pointer-events:none;}
   .cp{
     position:absolute;top:0;
     display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -105,7 +105,7 @@
   /* ===== 标题 ===== */
   .hero{
     position:relative;z-index:2;max-width:480px;margin:0 auto;
-    text-align:center;padding:12px 0 8px;
+    text-align:center;padding:8px 0 8px;
   }
   .kicker{
     display:inline-flex;align-items:center;gap:8px;
@@ -135,6 +135,28 @@
     font-size:11px;letter-spacing:1px;color:#fff5d6;
     border:1px solid rgba(255,230,170,.4);border-radius:3px;padding:3px 8px;
     background:rgba(255,255,255,.07);
+  }
+
+  /* ===== 滚动字幕（细带，从右向左循环） ===== */
+  .marquee{
+    position:relative;z-index:4;max-width:480px;margin:0 auto;height:20px;
+    border-radius:10px;overflow:hidden;
+    background:linear-gradient(90deg,rgba(120,6,13,.65),rgba(210,15,24,.4) 50%,rgba(120,6,13,.65));
+    border:1px solid rgba(255,230,170,.4);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.3);
+  }
+  .marquee-run{
+    display:inline-flex;align-items:center;height:100%;white-space:nowrap;
+    animation:marquee 18s linear infinite;
+  }
+  .marquee-run span{
+    font-size:11px;font-weight:800;letter-spacing:1.5px;
+    color:#fff3cf;text-shadow:0 1px 2px rgba(80,0,0,.6);padding-right:44px;
+  }
+  .marquee-run span i{font-style:normal;color:var(--gold-hi);margin:0 6px;}
+  @keyframes marquee{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
   }
 
   /* ===== 名片 ===== */
@@ -251,6 +273,13 @@
   <div class="top-tag">每天更新</div>
 </div>
 
+<div class="marquee">
+  <div class="marquee-run">
+    <span>相见即是缘 一起向 2027 所有活动冲锋 <i>✦</i></span>
+    <span>相见即是缘 一起向 2027 所有活动冲锋 <i>✦</i></span>
+  </div>
+</div>
+
 <div class="couplets">
   <div class="cp cp-l"><span>消</span><span>息</span><span>快</span><span>人</span><span>一</span><span>步</span></div>
   <div class="cp cp-r"><span>新</span><span>年</span><span>集</span><span>结</span><span>先</span><span>锋</span></div>
@@ -364,4 +393,3 @@ copyBtn.addEventListener("click", function(){
 </script>
 </body>
 </html>
-<!-- wake 1796922950 -->
