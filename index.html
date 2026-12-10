@@ -68,27 +68,40 @@
   }
 
   /* ===== 顶部对联（卷轴式春联，叠加定位不影响原布局） ===== */
-  .couplets{position:absolute;top:56px;left:0;right:0;z-index:6;pointer-events:none;}
+  .couplets{position:absolute;top:44px;left:0;right:0;z-index:6;pointer-events:none;}
   .cp{
     position:absolute;top:0;
-    display:flex;flex-direction:column;align-items:center;gap:4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     font-family:"STKaiti","KaiTi","STSong","SimSun",serif;
     font-size:16px;font-weight:900;line-height:1;
-    padding:16px 6px 15px;
+    padding:12px 6px;
     background:
-      linear-gradient(90deg,rgba(0,0,0,.22),transparent 25%,transparent 75%,rgba(0,0,0,.22)),
-      linear-gradient(180deg,#e0171f 0%,#c00c14 50%,#8c0710 100%);
+      linear-gradient(90deg,rgba(255,255,255,.45),transparent 24%,transparent 76%,rgba(214,60,130,.16)),
+      linear-gradient(180deg,#ffe8f4 0%,#ffc9e5 52%,#ff9fcb 100%);
     border:2px solid #eccb82;border-radius:3px;
     box-shadow:
-      0 8px 20px rgba(60,0,6,.55),
-      inset 0 0 0 1px rgba(255,235,180,.45),
-      inset 0 0 14px rgba(0,0,0,.25);
+      0 8px 20px rgba(120,20,70,.35),
+      inset 0 0 0 1px rgba(255,255,255,.6),
+      inset 0 0 14px rgba(214,60,130,.14);
   }
   .cp span{
     display:block;
-    background:linear-gradient(180deg,#fff8dc 0%,#ffd98a 52%,#e0a83c 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 1px 1px rgba(70,0,0,.85));
+    background:linear-gradient(160deg,#ff1f6f,#8b2be0,#0090c4,#159a47,#e8801a,#ff1f6f);
+    background-size:100% 260%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    animation:cpRainbow 3.2s linear infinite;
+    filter:drop-shadow(0 1px 1px rgba(90,10,50,.55));
+  }
+  .cp span:nth-child(1){animation-delay:0s;}
+  .cp span:nth-child(2){animation-delay:-.55s;}
+  .cp span:nth-child(3){animation-delay:-1.1s;}
+  .cp span:nth-child(4){animation-delay:-1.65s;}
+  .cp span:nth-child(5){animation-delay:-2.2s;}
+  .cp span:nth-child(6){animation-delay:-2.75s;}
+  @keyframes cpRainbow{
+    0%{background-position:50% 0%;}
+    100%{background-position:50% 260%;}
   }
   /* 卷轴上下轴头 */
   .cp::before,.cp::after{
