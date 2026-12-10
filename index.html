@@ -67,6 +67,30 @@
     background:rgba(255,255,255,.08);
   }
 
+  /* ===== 顶部对联（叠加定位，不影响原布局） ===== */
+  .couplets{position:absolute;top:52px;left:0;right:0;z-index:6;pointer-events:none;}
+  .cp{
+    position:absolute;top:0;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:15px;font-weight:900;line-height:1;
+    color:#fff3cf;
+    background:linear-gradient(180deg,#d5111a,#8c0710);
+    border:1px solid rgba(255,230,170,.75);border-radius:5px;
+    padding:10px 5px;
+    box-shadow:0 6px 16px rgba(80,0,6,.45),inset 0 0 0 2px rgba(255,230,170,.18);
+    text-shadow:0 2px 4px rgba(0,0,0,.35);
+  }
+  .cp span{display:block;}
+  .cp::before,.cp::after{
+    content:"";position:absolute;left:50%;transform:translateX(-50%);
+    width:5px;height:5px;background:var(--gold-hi);border-radius:50%;
+    box-shadow:0 0 6px rgba(255,240,200,.8);
+  }
+  .cp::before{top:-3px;}
+  .cp::after{bottom:-3px;}
+  .cp-l{left:8px;}
+  .cp-r{right:8px;}
+
   /* ===== 标题 ===== */
   .hero{
     position:relative;z-index:2;max-width:480px;margin:0 auto;
@@ -214,6 +238,11 @@
 <div class="topbar">
   <div class="logo"><span class="mark">羊</span>羊毛福利社</div>
   <div class="top-tag">每天更新</div>
+</div>
+
+<div class="couplets">
+  <div class="cp cp-l"><span>消</span><span>息</span><span>快</span><span>人</span><span>一</span><span>步</span></div>
+  <div class="cp cp-r"><span>新</span><span>年</span><span>集</span><span>结</span><span>先</span><span>锋</span></div>
 </div>
 
 <div class="hero">
