@@ -67,27 +67,38 @@
     background:rgba(255,255,255,.08);
   }
 
-  /* ===== 顶部对联（叠加定位，不影响原布局） ===== */
-  .couplets{position:absolute;top:52px;left:0;right:0;z-index:6;pointer-events:none;}
+  /* ===== 顶部对联（卷轴式春联，叠加定位不影响原布局） ===== */
+  .couplets{position:absolute;top:50px;left:0;right:0;z-index:6;pointer-events:none;}
   .cp{
     position:absolute;top:0;
-    display:flex;flex-direction:column;align-items:center;gap:2px;
-    font-size:15px;font-weight:900;line-height:1;
-    color:#fff3cf;
-    background:linear-gradient(180deg,#d5111a,#8c0710);
-    border:1px solid rgba(255,230,170,.75);border-radius:5px;
-    padding:10px 5px;
-    box-shadow:0 6px 16px rgba(80,0,6,.45),inset 0 0 0 2px rgba(255,230,170,.18);
-    text-shadow:0 2px 4px rgba(0,0,0,.35);
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-family:"STKaiti","KaiTi","STSong","SimSun",serif;
+    font-size:16px;font-weight:900;line-height:1;
+    padding:16px 6px 15px;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.22),transparent 25%,transparent 75%,rgba(0,0,0,.22)),
+      linear-gradient(180deg,#e0171f 0%,#c00c14 50%,#8c0710 100%);
+    border:2px solid #eccb82;border-radius:3px;
+    box-shadow:
+      0 8px 20px rgba(60,0,6,.55),
+      inset 0 0 0 1px rgba(255,235,180,.45),
+      inset 0 0 14px rgba(0,0,0,.25);
   }
-  .cp span{display:block;}
+  .cp span{
+    display:block;
+    background:linear-gradient(180deg,#fff8dc 0%,#ffd98a 52%,#e0a83c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 1px rgba(70,0,0,.85));
+  }
+  /* 卷轴上下轴头 */
   .cp::before,.cp::after{
-    content:"";position:absolute;left:50%;transform:translateX(-50%);
-    width:5px;height:5px;background:var(--gold-hi);border-radius:50%;
-    box-shadow:0 0 6px rgba(255,240,200,.8);
+    content:"";position:absolute;left:-5px;right:-5px;height:7px;
+    background:linear-gradient(180deg,#fff2c8 0%,#e8bc63 45%,#a9762a 100%);
+    border-radius:4px;
+    box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5);
   }
-  .cp::before{top:-3px;}
-  .cp::after{bottom:-3px;}
+  .cp::before{top:-6px;}
+  .cp::after{bottom:-6px;}
   .cp-l{left:8px;}
   .cp-r{right:8px;}
 
