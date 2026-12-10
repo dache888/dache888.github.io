@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>分享羊毛 · 0.01 白嫖好物</title>
+<meta name="description" content="分享羊毛，0.01元白嫖好物，每天更新好价好物，一起薅羊毛。">
+<style>
+  :root{
+    --gold:#ffd98a;
+    --gold-hi:#fff5d6;
+    --gold-deep:#e7a83c;
+    --red:#e0151d;
+    --red-deep:#8c0710;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{min-height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#fff;
+    background:
+      radial-gradient(circle at 50% -8%, rgba(255,214,120,.5), transparent 46%),
+      radial-gradient(circle at 12% 30%, rgba(255,120,60,.28), transparent 40%),
+      radial-gradient(circle at 88% 62%, rgba(255,90,60,.24), transparent 42%),
+      linear-gradient(165deg,#f5242d 0%,#d20f18 38%,#a30810 70%,#6e050b 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding:0 18px 40px;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ===== 飘落装饰 ===== */
+  .falls{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .falls i{
+    position:absolute;top:-12%;display:block;
+    width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff6d0,#f0c25a 60%,#c88b2a);
+    box-shadow:0 0 0 2px rgba(255,240,200,.35),0 4px 8px rgba(0,0,0,.22);
+    opacity:.6;animation:fall linear infinite;
+  }
+  .falls i.dia{border-radius:3px;transform:rotate(45deg);width:12px;height:12px;background:linear-gradient(145deg,#fff2c8,#e7a83c);}
+  .falls i.ring{border-radius:50%;background:transparent;border:3px solid rgba(255,236,180,.7);box-shadow:none;}
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0);opacity:0;}
+    12%{opacity:.6;}
+    88%{opacity:.6;}
+    100%{transform:translateY(112vh) rotate(320deg);opacity:0;}
+  }
+
+  /* ===== 顶栏 ===== */
+  .topbar{
+    position:relative;z-index:2;max-width:480px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 2px 6px;
+  }
+  .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;letter-spacing:1px;color:var(--gold-hi);}
+  .logo .mark{
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--gold-hi),var(--gold-deep));
+    color:#a30810;font-size:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);
+  }
+  .top-tag{
+    font-size:10.5px;letter-spacing:1px;color:var(--gold-hi);
+    border:1px solid rgba(255,230,170,.55);border-radius:20px;padding:4px 10px;
+    background:rgba(255,255,255,.08);
+  }
+
+  /* ===== 标题 ===== */
+  .hero{
+    position:relative;z-index:2;max-width:480px;margin:0 auto;
+    text-align:center;padding:12px 0 8px;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:4px;color:rgba(255,245,214,.85);
+  }
+  .kicker::before,.kicker::after{content:"";width:24px;height:1px;background:rgba(255,230,170,.6);}
+  .h1{
+    margin-top:8px;font-size:40px;font-weight:900;letter-spacing:5px;line-height:1.05;
+    color:var(--gold-hi);text-shadow:0 4px 0 rgba(140,7,16,.7),0 10px 26px rgba(0,0,0,.35);
+    text-indent:6px;
+  }
+  .h2{
+    margin-top:4px;font-size:18px;font-weight:800;letter-spacing:2px;color:#fff;
+    text-shadow:0 3px 12px rgba(0,0,0,.3);
+  }
+  .h2 em{
+    font-style:normal;color:var(--gold-hi);font-size:31px;font-weight:900;
+    font-family:"DIN Alternate","Helvetica Neue",Arial,sans-serif;
+    margin:0 2px;vertical-align:-3px;
+    text-shadow:0 3px 0 rgba(140,7,16,.7),0 8px 20px rgba(0,0,0,.3);
+  }
+  .h2 small{font-size:16px;opacity:.92;}
+  .subline{
+    margin-top:8px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+  }
+  .subline span{
+    font-size:11px;letter-spacing:1px;color:#fff5d6;
+    border:1px solid rgba(255,230,170,.4);border-radius:3px;padding:3px 8px;
+    background:rgba(255,255,255,.07);
+  }
+
+  /* ===== 名片 ===== */
+  .card{
+    position:relative;z-index:2;max-width:440px;margin:2px auto 0;
+    padding:2px;border-radius:20px;
+    background:linear-gradient(150deg,var(--gold-hi),var(--gold-deep) 45%,#fff2c8 70%,var(--gold-deep));
+    box-shadow:0 26px 60px rgba(70,0,6,.5),0 0 0 1px rgba(255,245,214,.3);
+  }
+  .card-in{
+    position:relative;border-radius:18px;overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 0%,rgba(255,214,120,.22),transparent 55%),
+      linear-gradient(165deg,#fffdf7 0%,#fff6e6 100%);
+    padding:18px 20px 16px;text-align:center;color:#5a1410;
+  }
+  .card-in::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,transparent,var(--gold-deep),transparent);
+  }
+  .card-corner{position:absolute;width:14px;height:14px;border:2px solid rgba(231,168,60,.5);transform:rotate(45deg);}
+  .card-corner.c1{top:14px;left:14px;border-right:none;border-bottom:none;}
+  .card-corner.c2{top:14px;right:14px;border-left:none;border-bottom:none;}
+  .card-corner.c3{bottom:14px;left:14px;border-right:none;border-top:none;}
+  .card-corner.c4{bottom:14px;right:14px;border-left:none;border-top:none;}
+
+  .avatar{
+    position:relative;width:58px;height:58px;margin:0 auto;border-radius:50%;
+    display:grid;place-items:center;font-size:36px;
+    background:linear-gradient(145deg,#ff5b47,#e0151d 60%,#a30810);
+    border:3px solid #fff;
+    box-shadow:0 0 0 3px var(--gold-deep),0 10px 24px rgba(150,10,15,.35);
+  }
+  .qq-glyph{
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:31px;font-weight:900;font-style:italic;
+    color:#fff5d6;text-shadow:0 3px 8px rgba(0,0,0,.3);line-height:1;
+  }
+  .avatar::after{
+    content:"QQ";position:absolute;right:-6px;bottom:-2px;width:26px;font-size:9px;
+    width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:800;color:#a30810;
+    background:linear-gradient(145deg,var(--gold-hi),var(--gold-deep));
+    border:2px solid #fff;display:grid;place-items:center;
+  }
+  .card-name{margin-top:8px;font-size:20px;font-weight:900;letter-spacing:1px;color:#a30810;}
+  .card-badge{
+    display:inline-block;margin-top:4px;font-size:10px;letter-spacing:2px;color:#a30810;
+    background:linear-gradient(145deg,var(--gold-hi),var(--gold-deep));
+    padding:3px 12px;border-radius:20px;font-weight:800;
+  }
+  .card-desc{margin-top:8px;font-size:12.5px;line-height:1.65;color:#7a4238;padding:0 6px;}
+  .card-desc b{color:#d20f18;}
+
+  .tags{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px;}
+  .tags span{
+    font-size:11px;color:#a30810;font-weight:700;
+    border:1px solid rgba(224,21,29,.35);border-radius:20px;padding:5px 11px;
+    background:rgba(224,21,29,.05);
+  }
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    margin:12px 0 2px;padding:10px 0;
+    border-top:1px dashed rgba(224,21,29,.25);
+    border-bottom:1px dashed rgba(224,21,29,.25);
+  }
+  .stats div{font-size:10px;color:#a06a5e;letter-spacing:.5px;}
+  .stats div b{display:block;font-size:16px;font-weight:900;color:#a30810;margin-bottom:2px;}
+
+  .join{
+    position:relative;display:block;width:100%;margin-top:12px;
+    padding:13px;border-radius:12px;overflow:hidden;text-decoration:none;
+    background:linear-gradient(180deg,#ff3b40,#e0151d 55%,#b20911);
+    color:#fff5d6;font-size:17px;font-weight:900;letter-spacing:3px;
+    box-shadow:0 12px 26px rgba(180,10,18,.4),inset 0 1px 0 rgba(255,255,255,.35);
+    animation:breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:translateY(0);}50%{transform:translateY(-2px);}}
+  .join::after{
+    content:"";position:absolute;top:0;bottom:0;width:50px;left:-70px;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);
+    animation:sweep 3.2s ease-in-out infinite;
+  }
+  @keyframes sweep{0%{left:-70px;}60%,100%{left:130%;}}
+  .join small{display:block;font-size:10.5px;font-weight:600;letter-spacing:1px;opacity:.85;margin-top:3px;}
+
+  .qqnum{
+    margin-top:8px;font-size:11px;color:#9a6a5e;
+  }
+  .qqnum b{color:#a30810;letter-spacing:1px;}
+  .copy{
+    display:inline-block;margin-left:6px;padding:2px 9px;border-radius:4px;
+    border:1px solid rgba(224,21,29,.4);color:#a30810;font-size:10px;font-weight:800;cursor:pointer;
+  }
+
+  .foot{
+    position:relative;z-index:2;max-width:440px;margin:20px auto 0;text-align:center;
+    font-size:11px;line-height:1.9;color:rgba(255,240,214,.75);
+  }
+  .foot b{color:var(--gold-hi);}
+
+  @media(max-width:360px){
+    .h1{font-size:44px;}
+    .h2 em{font-size:34px;}
+    .card-name{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="falls" id="falls"></div>
+
+<div class="topbar">
+  <div class="logo"><span class="mark">羊</span>羊毛福利社</div>
+  <div class="top-tag">每天更新</div>
+</div>
+
+<div class="hero">
+  <div class="kicker">好价 · 好物 · 一起薅</div>
+  <div class="h1">分享羊毛</div>
+  <div class="h2"><em>0.01</em><small>元白嫖好物</small></div>
+  <div class="subline">
+    <span>每日上新</span>
+    <span>限时好价</span>
+    <span>免费福利</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-in">
+    <i class="card-corner c1"></i><i class="card-corner c2"></i>
+    <i class="card-corner c3"></i><i class="card-corner c4"></i>
+
+    <div class="avatar"><span class="qq-glyph">Q</span></div>
+    <div class="card-name">羊毛福利群</div>
+    <div class="card-badge">官方加群通道</div>
+    <div class="card-desc">
+      每天分享 <b>0.01 元白嫖好物</b>、隐藏优惠券和限时福利，<br>
+      好价第一时间发群里，大家一起薅！
+    </div>
+
+    <div class="tags">
+      <span>0.01 元好物</span>
+      <span>隐藏优惠券</span>
+      <span>每日秒杀</span>
+      <span>免费领福利</span>
+    </div>
+
+    <div class="stats">
+      <div><b>每天</b>持续更新</div>
+      <div><b>0.01</b>起白嫖</div>
+      <div><b>免费</b>进群领</div>
+    </div>
+
+    <a class="join" id="joinBtn" href="javascript:void(0)">
+      一键加入 QQ 群
+      <small>点击直接跳转加群</small>
+    </a>
+
+    <div class="qqnum" id="qqnumRow">
+      QQ 群号：<b id="qqnum">待填入</b>
+      <span class="copy" id="copyBtn">复制</span>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <b>进群福利</b> · 好价抢先看 · 羊毛一起薅<br>
+  本页面为活动信息分享页，具体活动以群内公告为准
+</div>
+
+<script>
+/* ============ 配置区 ============ */
+var QQ_LINK = "";   // QQ 群加群链接（用户填入），如 https://qm.qq.com/q/xxxx
+var QQ_NUM  = "";   // QQ 群号（纯数字，用于复制），没有可留空
+/* ================================ */
+
+var joinBtn = document.getElementById("joinBtn");
+var numRow  = document.getElementById("qqnumRow");
+var numEl   = document.getElementById("qqnum");
+var copyBtn = document.getElementById("copyBtn");
+
+joinBtn.addEventListener("click", function(e){
+  e.preventDefault();
+  if(QQ_LINK && QQ_LINK.trim()){
+    window.location.href = QQ_LINK.trim();
+  }else{
+    alert("群链接还没配置好，请联系分享者");
+  }
+});
+
+if(QQ_NUM && QQ_NUM.trim()){
+  numEl.textContent = QQ_NUM.trim();
+}else{
+  numRow.style.display = "none";
+}
+
+copyBtn.addEventListener("click", function(){
+  if(!QQ_NUM) return;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(QQ_NUM).then(function(){ copyBtn.textContent="已复制"; });
+  }else{
+    var ta=document.createElement("textarea");ta.value=QQ_NUM;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");copyBtn.textContent="已复制";}catch(err){}
+    document.body.removeChild(ta);
+  }
+});
+
+/* 飘落金币/红包 */
+(function(){
+  var box=document.getElementById("falls");
+  for(var i=0;i<16;i++){
+    var el=document.createElement("i");
+    if(i%4===1) el.className="dia";
+    else if(i%4===2) el.className="ring";
+    el.style.left=(Math.random()*92)+"%";
+    el.style.fontSize=(16+Math.random()*14)+"px";
+    el.style.animationDuration=(7+Math.random()*7)+"s";
+    el.style.animationDelay=(-Math.random()*10)+"s";
+    box.appendChild(el);
+  }
+})();
+</script>
+</body>
+</html>
