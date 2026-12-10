@@ -139,7 +139,8 @@
 
   /* ===== 滚动字幕（细带，从右向左循环） ===== */
   .marquee{
-    position:relative;z-index:4;max-width:480px;margin:0 auto;height:20px;
+    position:relative;z-index:4;width:calc(100% - 44px);max-width:480px;
+    margin:0 auto;height:20px;
     border-radius:10px;overflow:hidden;
     background:linear-gradient(90deg,rgba(120,6,13,.65),rgba(210,15,24,.4) 50%,rgba(120,6,13,.65));
     border:1px solid rgba(255,230,170,.4);
@@ -150,13 +151,25 @@
     animation:marquee 18s linear infinite;
   }
   .marquee-run span{
-    font-size:11px;font-weight:800;letter-spacing:1.5px;
-    color:#fff3cf;text-shadow:0 1px 2px rgba(80,0,0,.6);padding-right:44px;
+    font-size:11px;font-weight:900;letter-spacing:1.5px;padding-right:44px;
+    background:linear-gradient(90deg,#fff3a0,#ff8ad8,#7ef0ff,#b9ff8a,#fff3a0);
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    animation:rainbow 2.8s linear infinite;
+    filter:drop-shadow(0 1px 2px rgba(80,0,0,.75));
   }
-  .marquee-run span i{font-style:normal;color:var(--gold-hi);margin:0 6px;}
+  .marquee-run span i{
+    font-style:normal;margin:0 6px;
+    -webkit-text-fill-color:#fff5d6;color:#fff5d6;
+  }
   @keyframes marquee{
     0%{transform:translateX(0);}
     100%{transform:translateX(-50%);}
+  }
+  @keyframes rainbow{
+    0%{background-position:0% 50%;}
+    100%{background-position:250% 50%;}
   }
 
   /* ===== 名片 ===== */
